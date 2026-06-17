@@ -1,0 +1,25 @@
+TAX INVOICE
+ABC Traders
+GSTIN: 27AABCU9603R1ZM
+Address: 402, Corporate Plaza, Andheri East, Mumbai, MH - 400069
+
+Invoice Number: INV-2025-442
+Invoice Date: 11/08/2025
+State of Supply: Maharashtra (Code 27)
+
+Bill To:
+Nihar Solutions Pvt Ltd
+GSTIN: 27AABCU9603R1ZM
+
+----------------------------------------------------------------------
+S.No.  Description                     HSN/SAC    Qty   Rate   Taxable
+----------------------------------------------------------------------
+1.     Office Supplies and Stationery  3926       1     6000   6000.00
+----------------------------------------------------------------------
+Subtotal:                                            Rs. 6000.00
+IGST (18%):                                          Rs. 1080.00
+CGST (0%):                                           Rs. 0.00
+SGST (0%):                                           Rs. 0.00
+Total Invoice Value:                                 Rs. 7080.00
+----------------------------------------------------------------------
+Authorized Signatory: ABC Traders

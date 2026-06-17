@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Python Virtual Environment
+venv/
+backend/venv/
+__pycache__/
+backend/__pycache__/
+.pytest_cache/
+backend/.pytest_cache/
+
+# Local configuration / Environment variables
+.env
+backend/.env
+
+# Uploads directory
+uploads/
+backend/uploads/
+
+# Miscellaneous
+.DS_Store

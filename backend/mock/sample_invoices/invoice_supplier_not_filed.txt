@@ -1,0 +1,25 @@
+TAX INVOICE
+Apex IT Services
+GSTIN: 27HHHHH9999I1Z9
+Address: Sector V, Salt Lake, Kolkata, WB
+
+Invoice Number: AIS-2025-78
+Invoice Date: 15/08/2025
+State of Supply: West Bengal (Code 19)
+
+Bill To:
+Nihar Solutions Pvt Ltd
+GSTIN: 27AABCU9603R1ZM
+
+----------------------------------------------------------------------
+S.No.  Description                     HSN/SAC    Qty   Rate   Taxable
+----------------------------------------------------------------------
+1.     Cloud Server Hosting Services  998315     1     60000  60000.00
+----------------------------------------------------------------------
+Subtotal:                                            Rs. 60000.00
+IGST (18%):                                          Rs. 10800.00
+CGST (0%):                                           Rs. 0.00
+SGST (0%):                                           Rs. 0.00
+Total Invoice Value:                                 Rs. 70800.00
+----------------------------------------------------------------------
+Authorized Signatory: Apex IT Services

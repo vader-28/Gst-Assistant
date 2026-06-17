@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - /app/uploads
+    environment:
+      - USE_MOCK_GSTR2B=true
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - SANDBOX_API_KEY=${SANDBOX_API_KEY}
+      - SANDBOX_BASE_URL=${SANDBOX_BASE_URL}
+      - FILING_GSTIN=27AABCU9603R1ZM
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+v = 1
