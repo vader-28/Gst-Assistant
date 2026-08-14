@@ -7,7 +7,6 @@ python-dotenv>=1.0.0
 pypdf>=5.0.0
 httpx>=0.24.1
 openpyxl>=3.1.2
-numpy>=1.24.0
 pytest>=7.0.0
 google-generativeai>=0.3.0
 # For local OCR/NER (with fallbacks built-in)

@@ -1,0 +1,20 @@
+# Python virtual environments and caches
+venv/
+backend/venv/
+.venv/
+__pycache__/
+backend/__pycache__/
+.pytest_cache/
+backend/.pytest_cache/
+
+# Frontend dependencies and source code (not needed in backend function bundle)
+frontend/node_modules/
+node_modules/
+frontend/dist/
+
+# Local uploads and git
+uploads/
+backend/uploads/
+.git/
+.github/
+docker-compose.yml
