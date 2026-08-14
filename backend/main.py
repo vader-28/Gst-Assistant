@@ -33,6 +33,15 @@ app.include_router(itc.router)
 app.include_router(gstr3b.router)
 app.include_router(ai.router)
 
+@app.get("/")
+@app.get("/api")
+def root():
+    return {
+        "status": "ok",
+        "message": "GST Compliance Assistant API is running",
+        "docs": "/docs"
+    }
+
 @app.get("/api/health")
 def health_check():
     """
