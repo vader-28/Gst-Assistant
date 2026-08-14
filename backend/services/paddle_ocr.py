@@ -1,6 +1,8 @@
 import os
+import io
 import logging
 from typing import Tuple
+from pypdf import PdfReader
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +36,50 @@ class PaddleOCRService:
             except Exception as e:
                 logger.error(f"Failed to read mock text file: {e}")
 
+        # If it's a PDF (either digital text PDF or scanned/image PDF)
+        if filename.lower().endswith(".pdf"):
+            try:
+                reader = PdfReader(io.BytesIO(file_bytes))
+                
+                # 1. Try to extract searchable text first
+                text_parts = []
+                for page in reader.pages:
+                    text_parts.append(page.extract_text() or "")
+                
+                extracted_text = "\n".join(text_parts).strip()
+                
+                # If we got substantial text, use it directly (much faster and more accurate)
+                if len(extracted_text) > 150:
+                    logger.info(f"Extracted searchable text from PDF: {filename}")
+                    return extracted_text, 1.0, "pypdf_text_extraction"
+                
+                # 2. Scanned/image PDF fallback: extract images from pages and OCR them
+                logger.info(f"PDF {filename} contains insufficient text. Attempting image OCR fallback.")
+                ocr_texts = []
+                confidences = []
+                engines = []
+                
+                for page_num, page in enumerate(reader.pages):
+                    page_images = page.images
+                    for img_num, img_obj in enumerate(page_images):
+                        img_name = f"{filename}_page_{page_num}_img_{img_num}.png"
+                        # Run OCR on the image bytes
+                        txt, conf, eng = self.run_ocr(img_obj.data, img_name)
+                        if txt.strip():
+                            ocr_texts.append(txt)
+                            confidences.append(conf)
+                            engines.append(eng)
+                
+                if ocr_texts:
+                    combined_text = "\n".join(ocr_texts)
+                    avg_conf = sum(confidences) / len(confidences) if confidences else 0.8
+                    engine_str = f"pypdf_scanned_pdf (" + ", ".join(set(engines)) + ")"
+                    return combined_text, avg_conf, engine_str
+                
+                return extracted_text or "Empty PDF (no text or images found)", 0.5, "pypdf_empty"
+            except Exception as e:
+                logger.error(f"Failed to process PDF {filename}: {e}")
+
         # If PaddleOCR is available, try to run it
         if PADDLEOCR_AVAILABLE:
             try:
@@ -42,7 +88,8 @@ class PaddleOCRService:
                     self.ocr = PaddleOCR(use_angle_cls=True, lang="ch", use_gpu=False) # standard config
                 
                 # Write file temporarily to run OCR (PaddleOCR takes file path)
-                temp_filename = f"temp_ocr_{filename}"
+                import tempfile
+                temp_filename = os.path.join(tempfile.gettempdir(), f"temp_ocr_{filename}")
                 with open(temp_filename, "wb") as f:
                     f.write(file_bytes)
                 

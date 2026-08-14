@@ -2,6 +2,12 @@ import os
 import json
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
+
+# Load environment variables from backend/.env
+env_path = os.path.join(os.path.dirname(__file__), ".env")
+load_dotenv(dotenv_path=env_path)
+
 from backend.routers import ocr, extraction, reconcile, itc, gstr3b, ai
 
 app = FastAPI(

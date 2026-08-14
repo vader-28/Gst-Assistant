@@ -47,7 +47,7 @@ and return ONLY a valid JSON object with no preamble:
 Invoice text:
 {raw_text}
 """
-                model = genai.GenerativeModel("gemini-2.0-flash")
+                model = genai.GenerativeModel("gemini-2.5-flash")
                 response = model.generate_content(
                     prompt,
                     generation_config={"response_mime_type": "application/json"}
@@ -94,7 +94,7 @@ Invoice text:
             total_amount=float(data.get("total_amount") or 0.0),
             raw_text=raw_text,
             confidence=0.95,
-            ocr_engine="gemini-2.0-flash"
+            ocr_engine="gemini-2.5-flash"
         )
 
     def _offline_simulate_extraction(self, text: str) -> Invoice:

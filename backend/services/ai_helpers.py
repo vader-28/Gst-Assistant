@@ -38,7 +38,7 @@ class AiHelpersService:
 
 Description: {description}
 """
-                model = genai.GenerativeModel("gemini-2.0-flash")
+                model = genai.GenerativeModel("gemini-2.5-flash")
                 response = model.generate_content(
                     prompt,
                     generation_config={"response_mime_type": "application/json"}
@@ -57,6 +57,9 @@ Description: {description}
         # Local Offline Fallback Classifier
         desc_lower = description.lower()
         def match_keyword(words: List[str]) -> bool:
+            # Filter out 'catering' if the phrase is 'catering to' (e.g., 'catering to client requirements')
+            if "catering to" in desc_lower and "catering" in words:
+                words = [w for w in words if w != "catering"]
             return any(re.search(rf"\b{w}\b", desc_lower) for w in words)
 
         if match_keyword(["car", "cars", "vehicle", "vehicles", "suv", "suvs", "truck", "trucks", "motor", "thar", "auto"]):
@@ -198,7 +201,7 @@ Always format your response in professional markdown. Keep answers under 3-4 sen
                     prompt += f"{msg['role']}: {msg['content']}\n"
                 prompt += f"User: {messages[-1]['content']}\nAssistant:"
 
-                model = genai.GenerativeModel("gemini-2.0-flash")
+                model = genai.GenerativeModel("gemini-2.5-flash")
                 response = model.generate_content(prompt)
                 return response.text.strip()
             except Exception as e:

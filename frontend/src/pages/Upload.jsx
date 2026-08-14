@@ -52,11 +52,6 @@ export default function Upload({
     try {
       const filesData = await Promise.all(
         mockFiles.map(async (filename) => {
-          // Fetch mock content from backend public folder or static service
-          const res = await fetch(`/backend/mock/sample_invoices/${filename}`);
-          // Wait, if backend isn't serving static files directly from mock folder, we can fetch
-          // it dynamically, or since it's a mock we can also fetch it from our code directly!
-          // Let's query a mock fetcher helper, or build actual File objects with our mock texts!
           // Creating custom mock File objects is 100% offline-compatible and works instantly!
           let text = "";
           if (filename === "invoice_matched.txt") {

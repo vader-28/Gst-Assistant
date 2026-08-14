@@ -1,4 +1,5 @@
 import os
+import tempfile
 import uuid
 import asyncio
 from fastapi import APIRouter, UploadFile, File, HTTPException
@@ -9,8 +10,8 @@ from backend.models.invoice import InvoiceExtractionRequest
 router = APIRouter(prefix="/api", tags=["OCR"])
 ocr_service = PaddleOCRService()
 
-# Ensure local uploads directory exists
-UPLOAD_DIR = "uploads"
+# Ensure uploads directory exists (uses /tmp on serverless environments like Vercel)
+UPLOAD_DIR = os.path.join(tempfile.gettempdir(), "gst_uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 async def process_single_file(file: UploadFile) -> dict:

@@ -127,7 +127,5 @@ Set `USE_MOCK_GSTR2B=true` in `backend/.env` (default behavior). In this mode, t
   * WhatsApp webhook invoice uploads.
   * CA multi-company dashboard.
 v = 1
-# Gst-Assistant
-# Gst-Assistant
-# Gst-Assistant
-# Gst-Assistant
+
+## backend/venv/bin/python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
